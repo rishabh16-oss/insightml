@@ -1,0 +1,25 @@
+# Environments
+venv/
+.venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.ipynb_checkpoints/
+
+# Database files
+*.db
+*.sqlite3
+predictions.db
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.env.local
+
+# OS files
+.DS_Store
+Thumbs.db
+

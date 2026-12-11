@@ -1,0 +1,29 @@
+# 1. Base image with Python 3.13 on lightweight Linux (Debian slim)
+FROM python:3.13-slim
+
+# 2. Prevent Python from buffering stdout/stderr (so logs appear in real time)
+ENV PYTHONUNBUFFERED=1
+
+# 3. Set working directory inside container
+WORKDIR /app
+
+# 4. Install system dependencies needed for XGBoost and PostgreSQL
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential \
+    libgomp1 \
+    && rm -rf /var/lib/apt/lists/*
+
+# 5. Copy and install Python dependencies
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt \
+    && pip install --no-cache-dir fastapi uvicorn pydantic sqlalchemy psycopg2-binary
+
+# 6. Copy application code and trained model
+COPY api/ ./api/
+COPY models/ ./models/
+
+# 7. Expose FastAPI port
+EXPOSE 8000
+
+# 8. Start Uvicorn server
+CMD ["uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "8000"]
