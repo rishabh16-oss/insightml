@@ -15,8 +15,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 # 5. Copy and install Python dependencies
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt \
-    && pip install --no-cache-dir fastapi uvicorn pydantic sqlalchemy psycopg2-binary
+RUN pip install --no-cache-dir -r requirements.txt
 
 # 6. Copy application code and trained model
 COPY api/ ./api/
